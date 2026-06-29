@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caregiver Advocacy Scripts</title>
+<meta name="description" content="Scripts and regulations for caregivers advocating for hospital care, independent of any healthcare system.">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CG Scripts">
+<style>
+  :root{
+    --navy:#1F3A5F;
+    --navy-dark:#152740;
+    --accent:#8B1E3F;
+    --accent-light:#FBEFF1;
+    --gray:#555;
+    --bg:#F6F7F9;
+    --card:#FFFFFF;
+    --border:#E3E6EA;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:#1c1c1c;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+    color:#fff;
+    padding:max(18px,env(safe-area-inset-top)) 18px 18px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px;}
+  header p{margin:4px 0 0;font-size:12.5px;color:#cfd9e6;}
+  #backBtn{
+    display:none;
+    background:rgba(255,255,255,.15);
+    border:none;color:#fff;
+    border-radius:8px;
+    padding:6px 12px;
+    font-size:13px;
+    margin-bottom:10px;
+  }
+  main{padding:14px 14px 40px;max-width:720px;margin:0 auto;}
+
+  #searchWrap{margin:14px 0;}
+  #search{
+    width:100%;
+    padding:11px 14px;
+    font-size:15px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#fff;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .situation-card{display:flex;align-items:flex-start;gap:12px;cursor:pointer;}
+  .situation-card:active{background:#F0F2F5;}
+  .num{
+    flex:0 0 30px;height:30px;border-radius:8px;
+    background:var(--accent);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .situation-card h3{margin:0 0 3px;font-size:15.5px;color:var(--navy);}
+  .situation-card p{margin:0;font-size:12.5px;color:var(--gray);line-height:1.4;}
+
+  .section-title{
+    font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--accent);font-weight:700;margin:18px 0 8px;
+  }
+
+  .label{font-weight:700;color:var(--navy);}
+  .detail p{line-height:1.5;font-size:14.5px;margin:0 0 10px;}
+
+  .script-box{
+    background:var(--accent-light);
+    border:1px solid #f0c6d2;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:10px 0;
+    position:relative;
+  }
+  .script-box .tag{
+    font-size:11px;font-weight:700;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:block;
+  }
+  .script-box .txt{font-size:14.5px;font-style:italic;line-height:1.5;color:#3a2026;}
+  .copyBtn{
+    margin-top:8px;
+    border:1px solid var(--accent);
+    background:#fff;color:var(--accent);
+    border-radius:7px;
+    font-size:12px;font-weight:600;
+    padding:6px 10px;
+  }
+  .copyBtn.copied{background:var(--accent);color:#fff;}
+
+  .deadline{
+    background:#FFF6E5;border:1px solid #F3D9A0;border-radius:10px;
+    padding:10px 14px;font-size:13.5px;margin:10px 0;
+  }
+  .deadline b{color:#8a5a00;}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+  th,td{padding:8px;border:1px solid var(--border);text-align:left;vertical-align:top;}
+  th{background:var(--navy);color:#fff;font-size:12px;}
+  tr:nth-child(even) td{background:#F2F2F2;}
+
+  .contact{margin-bottom:10px;font-size:13.5px;line-height:1.5;}
+  .contact b{color:var(--navy);}
+
+  footer.disclaimer{
+    font-size:11.5px;color:#777;margin-top:24px;border-top:1px solid var(--border);
+    padding-top:12px;line-height:1.5;
+  }
+  .installBanner{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--gray);
+    display:none;
+  }
+  .installBanner b{color:var(--navy);}
+  .pillRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .pill{
+    background:#fff;border:1px solid var(--border);border-radius:20px;
+    padding:6px 12px;font-size:12px;color:var(--navy);
+  }
+  .hidden{display:none !important;}
+  a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <button id="backBtn" onclick="showList()">&larr; Back</button>
+  <h1 id="headerTitle">Caregiver Advocacy Scripts</h1>
+  <p id="headerSub">Independent of any hospital or health system</p>
+</header>
+
+<main>
+  <div id="installBanner" class="installBanner"></div>
+
+  <div id="listView">
+    <div id="searchWrap">
+      <input id="search" type="text" placeholder="Search a situation (e.g. rehab, discharge, denied)..." oninput="renderList()">
+    </div>
+    <div id="situationList"></div>
+
+    <div class="section-title">Reference</div>
+    <div class="card" onclick="showAppendix('reg')" style="cursor:pointer;">
+      <h3 style="margin:0 0 3px;font-size:15px;color:var(--navy);">Regulations behind these scripts</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--gray);">42 CFR citations and federal sources for every right referenced.</p>
+    </div>
+    <div class="card" onclick="showAppendix('contacts')" style="cursor:pointer;">
+      <h3 style="margin:0 0 3px;font-size:15px;color:var(--navy);">Independent contacts</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--gray);">BFCC-QIO, state survey agency, ombudsman &mdash; outside the hospital system.</p>
+    </div>
+
+    <footer class="disclaimer">
+      This guide is for personal reference and is not a substitute for legal advice. Regulations cited reflect
+      federal requirements as of June 2026. Confirm current details at medicare.gov, ecfr.gov, or with your
+      state ombudsman, since requirements are periodically updated.
+    </footer>
+  </div>
+
+  <div id="detailView" class="hidden"></div>
+</main>
+
+<script>
+const situations = [
+  {
+    id:1,
+    title:"Hospital won't refer to inpatient rehab",
+    short:"They're pushing SNF, home health, or home instead of IRF.",
+    situation:"Your loved one needs intensive rehabilitation (PT/OT/speech, medical supervision) but the case manager or discharge planner is recommending a skilled nursing facility, home health, or discharge home instead, without giving you a real choice or explanation.",
+    right:"Under the CMS hospital discharge planning Conditions of Participation (42 CFR §482.43), the hospital must build the discharge plan around the patient's clinical needs and goals of care, not bed availability or cost, and must give you the full list of Medicare-participating inpatient rehabilitation facilities (IRFs) serving your area, along with their quality data, so you can make an informed choice.",
+    scripts:[
+      {tag:"Say this to the case manager or discharge planner",
+       text:"I'm formally requesting, under the hospital's discharge planning obligations in 42 CFR §482.43, the full list of Medicare-certified inpatient rehabilitation facilities serving our area, including their quality data. I also want the clinical reasoning, in writing, for why IRF level of care is or isn't being recommended for [name]. If the recommendation is that they don't qualify, I want the specific criteria being applied and who made that determination."},
+      {tag:"Say this if they say your loved one “doesn't qualify” for IRF",
+       text:"I understand IRF admission requires the patient to tolerate 3 hours of therapy a day, 5 days a week, and need 24-hour physician and rehab nursing supervision. Can you tell me specifically which criterion isn't being met, and has an IRF physician actually evaluated [name], or is this an internal hospital assessment? I'd like the IRF itself to evaluate before we accept a denial."}
+    ],
+    escalation:"If the hospital denies IRF placement without an actual IRF physician evaluation, ask in writing for that evaluation. If they still refuse, file a discharge planning grievance (see Section 6) — hospitals are required to route quality-of-care and premature discharge concerns to the BFCC-QIO."
+  },
+  {
+    id:2,
+    title:"Condition isn't improving, but discharge is planned",
+    short:"You don't think they're ready, but the team is moving toward discharge.",
+    situation:"You don't believe your loved one is medically ready, but the team is moving toward discharge or to a lower level of care.",
+    right:"If your loved one has Original Medicare or Medicare Advantage, they have the right to a Notice of Medicare Non-Coverage (NOMNC) before covered hospital, SNF, or rehab services end, and the right to an expedited, independent BFCC-QIO review before discharge takes effect. Filing this fast appeal pauses the discharge while it's pending.",
+    scripts:[
+      {tag:"Say this re: the Important Message from Medicare",
+       text:"I want to confirm we've received the Important Message from Medicare, and I want it in writing if discharge is planned for [date]. I do not agree that [name] is ready for discharge, and I want to exercise our right to a fast appeal through the BFCC-QIO before any discharge takes place."},
+      {tag:"Say this when calling the BFCC-QIO directly",
+       text:"I'm calling to file an expedited discharge appeal for [patient name], Medicare number [____]. The hospital is [hospital name], planned discharge date is [date]. I do not believe my loved one is medically ready, and I'm requesting an independent review before discharge."}
+    ],
+    deadline:"You must call by midnight on the day listed as the discharge date on the notice. If you call in time, your loved one cannot be discharged, and cannot be billed beyond normal coinsurance, until the BFCC-QIO decides, generally within 1 calendar day."
+  },
+  {
+    id:3,
+    title:"Discharge feels unsafe or premature",
+    short:"No denial notice yet, but you can see it coming and it's not safe.",
+    situation:"No formal denial notice yet, but discharge is being pushed and you believe it's unsafe: unstable vitals, unresolved infection, unsafe home situation, no equipment or care lined up.",
+    right:"The discharge plan must reflect the patient's actual clinical needs and post-discharge goals of care (42 CFR §482.43), and the hospital's grievance process must include a mechanism to refer quality-of-care or premature discharge concerns to the BFCC-QIO. You do not have to wait for a denial notice to raise this.",
+    scripts:[
+      {tag:"Say this to the attending physician",
+       text:"I'm not comfortable with discharge given [specific clinical concern — e.g., unresolved fever, inability to stand, open wound]. Can you document in the chart the specific clinical basis for saying [name] is medically stable for discharge today? I'd also like a copy of the written discharge plan, including what happens if their condition changes within 24 hours of going home."},
+      {tag:"Say this to the discharge planner, re: safety at home",
+       text:"What is the hospital's plan if [name] cannot safely manage at home — has someone actually assessed the home environment, equipment, and caregiver capacity, or is this assumed? I want that assessment documented before discharge."}
+    ]
+  },
+  {
+    id:4,
+    title:"Care team is unresponsive or dismissive",
+    short:"You've raised concerns repeatedly and nothing happens.",
+    situation:"You've raised concerns repeatedly and they're brushed off, or no one returns calls.",
+    right:"Under the CMS patient rights Condition of Participation (42 CFR §482.13), every patient has the right to participate in care decisions and to a hospital grievance process with defined response timeframes. Hospitals must tell you how to escalate, including to the hospital's patient advocate and to the state.",
+    scripts:[
+      {tag:"Say this to the charge nurse — invoking the chain of command",
+       text:"I've raised this concern with [name/role] and haven't gotten a resolution. I'm formally invoking the chain of command. I want this escalated to the attending physician and the unit's nursing supervisor today, and I want documentation that this escalation occurred."},
+      {tag:"Say this to request the patient advocate",
+       text:"I'd like to speak with the hospital's patient advocate or patient relations department today. I want to formally document a concern about [name]'s care, and I understand the hospital is required to have this process available to me at any time, not just at discharge."}
+    ]
+  },
+  {
+    id:5,
+    title:"Want a second opinion or independent review",
+    short:"You want someone outside the treating team to look at the case.",
+    situation:"You want someone outside the treating team, and outside the hospital, to look at the case.",
+    right:"You can request an internal second opinion from another physician at any time, and separately, ask the hospital's ethics committee to review the case if there's disagreement about goals of care. Neither requires the treating team's permission, and neither replaces a BFCC-QIO appeal.",
+    scripts:[
+      {tag:"Say this to request a second opinion",
+       text:"I'm requesting a second opinion from a different attending physician, not on this care team, on [specific question — e.g., readiness for discharge, rehab candidacy]. Please tell me how to arrange that today."},
+      {tag:"Say this to request an ethics committee consult",
+       text:"There's a disagreement between our family and the care team about [name]'s goals of care. I'd like to request an ethics committee consultation — how do I initiate that?"}
+    ]
+  },
+  {
+    id:6,
+    title:"Filing a formal grievance, outside the hospital",
+    short:"Internal escalation hasn't worked. Time to go outside.",
+    situation:"Internal escalation hasn't worked, or you want a documented, formal complaint that triggers outside oversight.",
+    right:"42 CFR §482.13 requires every hospital to have a written grievance process with defined response timeframes, and to give you, in writing, the phone number and address to file a grievance with your state survey agency. Quality-of-care and premature discharge concerns must be referred to the BFCC-QIO.",
+    scripts:[
+      {tag:"Say this to file the internal grievance",
+       text:"I want to file a formal grievance, not just a complaint. Please give me the hospital's grievance form and tell me your required response timeframe. I also want the phone number for the state survey agency and the BFCC-QIO, which I understand the hospital is required to provide to me."}
+    ],
+    escalation:"Going around the hospital entirely: BFCC-QIO (federal, independent) for quality-of-care and discharge appeals; the State Survey Agency for Conditions of Participation violations; the State Long-Term Care Ombudsman if a nursing facility placement is involved; and 1-800-MEDICARE for general Medicare rights questions. See the Independent Contacts page."
+  },
+  {
+    id:7,
+    title:"Denial is coming from a Medicare Advantage plan",
+    short:"The hospital says it's the insurance plan denying coverage.",
+    situation:"The hospital says it's the insurance company (Medicare Advantage plan), not the hospital, denying the rehab level of care or coverage.",
+    right:"Medicare Advantage plans must follow the same NOMNC/fast-appeal framework as Original Medicare for ending SNF, IRF, home health, or hospital coverage. The plan, not just the hospital, can be appealed directly and independently through the BFCC-QIO.",
+    scripts:[
+      {tag:"Say this to the hospital case manager",
+       text:"If this is a coverage decision by the Medicare Advantage plan rather than a clinical decision by this hospital, I need that in writing, including the plan's name, the specific denial reason, and the appeal instructions. I intend to file an expedited appeal with the BFCC-QIO regardless of which entity is denying coverage."},
+      {tag:"Say this calling the plan directly",
+       text:"I'm calling to appeal a coverage denial for [name], member ID [____]. I want to file an expedited appeal and I want to know today whether you're using the BFCC-QIO process or your plan's internal expedited appeal process, and the exact deadline to file."}
+    ]
+  }
+];
+
+const regulations = [
+  ["Discharge planning based on clinical need, not convenience","42 CFR §482.43 (CMS Hospital Conditions of Participation)","Requires discharge plans built around the patient's goals of care; requires a list of qualified post-acute providers, including IRFs, with quality data."],
+  ["Patient rights, grievance process, chain of command","42 CFR §482.13 (CMS Hospital Conditions of Participation)","Requires a written grievance process, response timeframes, referral of quality/premature-discharge concerns to the BFCC-QIO, and disclosure of the state survey agency's contact information."],
+  ["Fast appeal of a discharge decision","Important Message from Medicare (IMM); 42 CFR §405.1205–1206","Right to an expedited, independent BFCC-QIO review before discharge; stay covered (minus normal cost-sharing) while the appeal is pending."],
+  ["Notice before Medicare-covered services end","Notice of Medicare Non-Coverage (NOMNC), CMS Form 10123","Required notice, generally 2 days before SNF/IRF/home health/hospice coverage ends, with fast-appeal instructions."],
+  ["Emergency stabilization and transfer","EMTALA — 42 U.S.C. §1395dd","Right to a medical screening exam and stabilizing treatment in an emergency department regardless of ability to pay; governs appropriate transfers."],
+  ["Medicare Advantage coverage denials","42 CFR Part 422, Subpart M","Extends Medicare fast-appeal and BFCC-QIO rights to Medicare Advantage enrollees for SNF/IRF/home health/hospital discharge decisions."]
+];
+
+const contacts = [
+  ["BFCC-QIO for your state","Listed on the Important Message from Medicare given at admission, or look up at medicare.gov, or call 1-800-MEDICARE (1-800-633-4227)."],
+  ["State Survey Agency","The hospital's discharge or grievance notice must provide this number; also searchable through your state health department's website."],
+  ["State Long-Term Care Ombudsman","Search “[your state] long-term care ombudsman” or use the National Long-Term Care Ombudsman Resource Center (theconsumervoice.org/get_help)."],
+  ["Medicare Beneficiary Ombudsman","1-800-MEDICARE (1-800-633-4227); for unresolved Medicare rights and appeals issues."],
+  ["Center for Medicare Advocacy","medicareadvocacy.org — nonprofit, independent of any hospital or insurer; publishes self-help appeal packets."],
+  ["State Protection & Advocacy / Legal Aid","For free or low-cost legal help if a situation escalates beyond what scripts and appeals resolve."]
+];
+
+function renderList(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const list = document.getElementById('situationList');
+  list.innerHTML = '';
+  situations
+    .filter(s => !q || s.title.toLowerCase().includes(q) || s.short.toLowerCase().includes(q) || s.situation.toLowerCase().includes(q))
+    .forEach(s=>{
+      const div = document.createElement('div');
+      div.className='card situation-card';
+      div.onclick = ()=>showDetail(s.id);
+      div.innerHTML = `<div class="num">${s.id}</div><div><h3>${s.title}</h3><p>${s.short}</p></div>`;
+      list.appendChild(div);
+    });
+}
+
+function scriptHTML(scripts){
+  return scripts.map((sc,i)=>`
+    <div class="script-box">
+      <span class="tag">${sc.tag}</span>
+      <div class="txt" id="scripttxt-${i}">&ldquo;${sc.text}&rdquo;</div>
+      <button class="copyBtn" onclick="copyScript(this,${i})">Copy script</button>
+    </div>`).join('');
+}
+
+function copyScript(btn, i){
+  const txt = document.getElementById('scripttxt-'+i).innerText;
+  navigator.clipboard.writeText(txt.replace(/^“|”$/g,'')).then(()=>{
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy script';btn.classList.remove('copied');},1800);
+  });
+}
+
+function showDetail(id){
+  const s = situations.find(x=>x.id===id);
+  document.getElementById('listView').classList.add('hidden');
+  const dv = document.getElementById('detailView');
+  dv.classList.remove('hidden');
+  document.getElementById('backBtn').style.display='inline-block';
+  document.getElementById('headerTitle').textContent = `${id}. ${s.title}`;
+  document.getElementById('headerSub').textContent = 'Tap a script to copy it';
+  dv.innerHTML = `
+    <div class="card detail">
+      <p><span class="label">Situation:</span> ${s.situation}</p>
+      <p><span class="label">Your right:</span> ${s.right}</p>
+    </div>
+    ${scriptHTML(s.scripts)}
+    ${s.deadline ? `<div class="deadline"><b>Deadline:</b> ${s.deadline}</div>` : ''}
+    ${s.escalation ? `<div class="card"><p><span class="label">Escalation:</span> ${s.escalation}</p></div>` : ''}
+  `;
+  window.scrollTo(0,0);
+}
+
+function showAppendix(type){
+  document.getElementById('listView').classList.add('hidden');
+  const dv = document.getElementById('detailView');
+  dv.classList.remove('hidden');
+  document.getElementById('backBtn').style.display='inline-block';
+  if(type==='reg'){
+    document.getElementById('headerTitle').textContent = 'Regulations Reference';
+    document.getElementById('headerSub').textContent = 'Cite these directly if disputed';
+    dv.innerHTML = `<div class="card"><table><tr><th>Right</th><th>Source</th><th>Covers</th></tr>
+      ${regulations.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}
+      </table></div>`;
+  } else {
+    document.getElementById('headerTitle').textContent = 'Independent Contacts';
+    document.getElementById('headerSub').textContent = 'Outside the hospital system';
+    dv.innerHTML = `<div class="card">
+      ${contacts.map(c=>`<div class="contact"><b>${c[0]}:</b> ${c[1]}</div>`).join('')}
+      </div>`;
+  }
+  window.scrollTo(0,0);
+}
+
+function showList(){
+  document.getElementById('detailView').classList.add('hidden');
+  document.getElementById('listView').classList.remove('hidden');
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('headerTitle').textContent='Caregiver Advocacy Scripts';
+  document.getElementById('headerSub').textContent='Independent of any hospital or health system';
+  window.scrollTo(0,0);
+}
+
+renderList();
+
+// Service worker registration (enables offline use once installed)
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+// Lightweight install hint banner
+(function(){
+  const banner = document.getElementById('installBanner');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if(isStandalone) return;
+  const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  if(isIOS){
+    banner.style.display='block';
+    banner.innerHTML = '<b>Install this app:</b> tap the Share icon, then "Add to Home Screen."';
+  } else {
+    window.addEventListener('beforeinstallprompt', (e)=>{
+      e.preventDefault();
+      banner.style.display='block';
+      banner.innerHTML = '<b>Install this app</b> for offline, one-tap access. <button class="copyBtn" id="installBtn" style="margin-top:6px;">Install</button>';
+      document.getElementById('installBtn').onclick = ()=>e.prompt();
+    });
+  }
+})();
+</script>
+</body>
+</html>
